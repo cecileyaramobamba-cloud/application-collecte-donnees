@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Couleurs : change ces lignes pour modifier toute l'app */
+:root {
+    --gris: #4b5563;
+    --gris-hover: #6b7280;
+    --gris-clair: #9ca3af;
+    --fond: #0a0a0a;
+    --carte: #161616;
+    --bordure: #2a2a2a;
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Page principale en noir */
+.stApp {
+    background: var(--fond);
+    color: #f1f5f9;
+}
+
+/* Bandeau de titre */
+.entete {
+    background: var(--gris);
+    padding: 28px 32px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    border: 1px solid #374151;
+}
+.entete h1 {
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+    font-size: 2rem;
+    font-weight: 700;
+}
+.entete p {
+    color: #e5e7eb;
+    margin: 6px 0 0 0;
+    font-size: 1rem;
+}
+
+/* Sous-titres */
+h2, h3 {
+    color: var(--gris-clair);
+    font-weight: 600;
+}
+
+/* Cartes de chiffres clés (dimensions, etc.) */
+[data-testid="stMetric"] {
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-left: 5px solid var(--gris);
+    border-radius: 12px;
+    padding: 14px 18px;
+}
+[data-testid="stMetricLabel"] {
+    color: var(--gris-clair);
+}
+[data-testid="stMetricValue"] {
+    color: #f1f5f9;
+}
+
+/* Boutons (scraping, téléchargement, formulaires) */
+.stButton > button,
+.stDownloadButton > button,
+[data-testid="stLinkButton"] a,
+a[data-testid^="stBaseLinkButton"] {
+    background: var(--gris);
+    color: #ffffff !important;
+    border: none;
+    border-radius: 10px;
+    padding: 0.55rem 1.4rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+.stButton > button p,
+.stDownloadButton > button p,
+[data-testid="stLinkButton"] a p,
+a[data-testid^="stBaseLinkButton"] p {
+    color: #ffffff !important;
+}
+.stButton > button:hover,
+.stDownloadButton > button:hover,
+[data-testid="stLinkButton"] a:hover,
+a[data-testid^="stBaseLinkButton"]:hover {
+    background: var(--gris-hover);
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+/* Barre latérale noire */
+[data-testid="stSidebar"] {
+    background: #000000;
+    border-right: 1px solid var(--bordure);
+}
+[data-testid="stSidebar"] * {
+    color: #f1f5f9;
+}
+[data-testid="stSidebar"] input {
+    color: #f1f5f9 !important;
+    background:#12161b !important;
+}
+[data-testid="stSidebar"] [data-baseweb="input"],
+[data-testid="stSidebar"] [data-baseweb="base-input"] {
+    background: #12161b !important;
+    border-color: #12161b !important;
+}
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+    background: #12161b;
+}
+
+/* Tableaux */
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    overflow: hidden;
+}
