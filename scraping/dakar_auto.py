@@ -1,4 +1,3 @@
-
 # Importer les bibliothèques
 import pandas as pd
 from requests import get
@@ -26,6 +25,11 @@ for index_page in range(1, 56):
         'div',
         class_='listings-cards__list-item mb-md-3 mb-3'
     )
+
+    # CONDITION D'ARRÊT : page inexistante ou sans annonce
+    if page_source.status_code != 200 or len(containers) == 0:
+        print("Plus de page disponible, arrêt à la page", index_page)
+        break
 
     # Créer une liste vide pour stocker les informations des véhicules
     data = []

@@ -1,4 +1,3 @@
-
 # Importer les bibliothèques
 import pandas as pd
 from requests import get
@@ -25,6 +24,11 @@ for index_page in range(1, 51):
     containers = soup_page.find_all(
         'li', 'col-xs-6 col-sm-4 col-md-3 col-lg-3'
     )
+
+    # CONDITION D'ARRÊT : page inexistante ou sans livre
+    if page_source.status_code != 200 or len(containers) == 0:
+        print("Plus de page disponible, arrêt à la page", index_page)
+        break
 
     # Nombre de produits sur la page
     nombre_produits = len(containers)

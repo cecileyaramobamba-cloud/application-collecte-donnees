@@ -1,4 +1,3 @@
-
 # Importer les bibliothèques
 import pandas as pd
 from requests import get
@@ -23,6 +22,11 @@ for index_page in range(1, 14):
 
     # Récupérer les conteneurs correspondant aux annonces
     containers = soup_page.find_all('a', class_='common-ad-card')
+
+    # CONDITION D'ARRÊT : page inexistante ou sans annonce
+    if page_source.status_code != 200 or len(containers) == 0:
+        print("Plus de page disponible, arrêt à la page", index_page)
+        break
 
     # Créer une liste vide pour stocker les informations des véhicules
     data = []
